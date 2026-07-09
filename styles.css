@@ -222,7 +222,7 @@ body.dark .mode-tabs {
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  filter: drop-shadow(0 18px 24px rgba(86, 54, 27, 0.18));
+  filter: drop-shadow(0 18px 24px rgba(140, 40, 30, 0.2));
 }
 
 .potato-body {
@@ -231,10 +231,35 @@ body.dark .mode-tabs {
   height: 78%;
   border-radius: 48% 55% 50% 45%;
   background:
-    radial-gradient(circle at 34% 38%, #b27a49 0 4px, transparent 5px),
-    radial-gradient(circle at 62% 30%, #a96e41 0 3px, transparent 4px),
-    linear-gradient(145deg, #d59b58, #b8733f);
+    radial-gradient(circle at 30% 28%, rgba(255, 120, 120, 0.35) 0%, transparent 50%),
+    radial-gradient(circle at 68% 38%, rgba(180, 40, 40, 0.15) 0%, transparent 35%),
+    linear-gradient(150deg, #e74c3c 10%, #c0392b 55%, #a93226 100%);
   transform: rotate(-8deg);
+}
+
+.potato-body::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 22px;
+  height: 10px;
+  background: #2d8a4e;
+  border-radius: 50% 50% 0 0;
+  transform: translateX(-50%) rotate(-6deg);
+  z-index: 2;
+}
+
+.potato-body::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 75%;
+  height: 12px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.08) 0%, transparent 70%);
+  transform: translateX(-50%);
+  z-index: -1;
 }
 
 .sprout {
@@ -244,7 +269,7 @@ body.dark .mode-tabs {
   width: 48px;
   height: 34px;
   border-radius: 50% 4px 50% 4px;
-  background: #3f9b66;
+  background: #2d8a4e;
   transform: translateX(-40%) rotate(-22deg);
 }
 
@@ -270,12 +295,13 @@ body.dark .mode-tabs {
 }
 
 .smile {
+  position: absolute;
   left: 50%;
-  top: 54%;
-  width: 34px;
-  height: 18px;
+  bottom: 22%;
+  width: 28px;
+  height: 14px;
   border-bottom: 4px solid #3b281b;
-  border-radius: 0 0 34px 34px;
+  border-radius: 0 0 28px 28px;
   background: transparent;
   transform: translateX(-50%);
 }
