@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Potato Clock</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='36' rx='20' ry='22' fill='%23c88445'/%3E%3Cpath d='M32 16c8-13 18-10 18-10-1 9-8 16-18 10z' fill='%233f9b66'/%3E%3Ccircle cx='25' cy='34' r='3' fill='%233b281b'/%3E%3Ccircle cx='39' cy='34' r='3' fill='%233b281b'/%3E%3Cpath d='M24 43c5 5 11 5 16 0' fill='none' stroke='%233b281b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="timer-panel" aria-label="番茄钟">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Potato Clock</p>
+            <h1 id="modeTitle">专注计时</h1>
+          </div>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">
+            <span aria-hidden="true">◐</span>
+          </button>
+        </header>
+
+        <div class="mode-tabs" role="tablist" aria-label="计时模式">
+          <button class="mode-tab active" type="button" data-mode="focus" role="tab" aria-selected="true">专注</button>
+          <button class="mode-tab" type="button" data-mode="short" role="tab" aria-selected="false">短休</button>
+          <button class="mode-tab" type="button" data-mode="long" role="tab" aria-selected="false">长休</button>
+        </div>
+
+        <div class="timer-card">
+          <div class="progress-wrap" aria-hidden="true">
+            <svg class="progress-ring" viewBox="0 0 240 240">
+              <circle class="track" cx="120" cy="120" r="104"></circle>
+              <circle class="progress" id="progressCircle" cx="120" cy="120" r="104"></circle>
+            </svg>
+            <div class="potato-asset">
+              <div class="potato-body">
+                <span class="sprout"></span>
+                <span class="eye eye-left"></span>
+                <span class="eye eye-right"></span>
+                <span class="smile"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="time-readout" id="timeReadout" aria-live="polite">25:00</div>
+          <p class="session-label" id="sessionLabel">第 1 个专注周期</p>
+
+          <div class="controls" aria-label="计时控制">
+            <button class="secondary-button" id="resetBtn" type="button" title="重置">
+              <span aria-hidden="true">↺</span>
+            </button>
+            <button class="primary-button" id="startBtn" type="button">开始</button>
+            <button class="secondary-button" id="skipBtn" type="button" title="跳过">
+              <span aria-hidden="true">↷</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-row" aria-label="今日统计">
+          <div>
+            <strong id="todayFocus">0</strong>
+            <span>分钟</span>
+          </div>
+          <div>
+            <strong id="todayPomodoros">0</strong>
+            <span>番茄</span>
+          </div>
+          <div>
+            <strong id="streakCount">0</strong>
+            <span>连击</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="任务与设置">
+        <section class="task-section">
+          <div class="section-heading">
+            <h2>任务</h2>
+            <span id="taskCount">0</span>
+          </div>
+          <form class="task-form" id="taskForm">
+            <input id="taskInput" type="text" maxlength="80" placeholder="添加当前要完成的事" autocomplete="off" />
+            <button class="icon-button add-button" type="submit" aria-label="添加任务" title="添加任务">
+              <span aria-hidden="true">＋</span>
+            </button>
+          </form>
+          <ul class="task-list" id="taskList"></ul>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-heading">
+            <h2>设置</h2>
+            <button class="text-button" id="defaultsBtn" type="button">默认</button>
+          </div>
+
+          <div class="setting-grid">
+            <label>
+              <span>专注</span>
+              <input id="focusInput" type="number" min="1" max="180" step="1" />
+            </label>
+            <label>
+              <span>短休</span>
+              <input id="shortInput" type="number" min="1" max="60" step="1" />
+            </label>
+            <label>
+              <span>长休</span>
+              <input id="longInput" type="number" min="1" max="120" step="1" />
+            </label>
+            <label>
+              <span>长休间隔</span>
+              <input id="longEveryInput" type="number" min="2" max="12" step="1" />
+            </label>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span>自动开始休息</span>
+              <input id="autoBreakInput" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>自动开始专注</span>
+              <input id="autoFocusInput" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>桌面通知</span>
+              <input id="notifyInput" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>提示音</span>
+              <input id="soundInput" type="checkbox" />
+            </label>
+          </div>
+        </section>
+
+        <section class="history-section">
+          <div class="section-heading">
+            <h2>记录</h2>
+            <button class="text-button" id="clearHistoryBtn" type="button">清空</button>
+          </div>
+          <ol class="history-list" id="historyList"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
